@@ -1,0 +1,8 @@
+# local database files and captured leads (never commit)
+storage/
+*.log
+# editor / tooling
+.claude/
+.vscode/
+Thumbs.db
+.DS_Store
