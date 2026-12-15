@@ -3,13 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= isset($title) ? e($title) . ' | ' : '' ?><?= e(SITE['name']) ?><?= isset($title) ? '' : ' | Roof Repair, Replacement &amp; Installation' ?></title>
-<meta name="description" content="<?= e(SITE['name']) ?>: expert roof replacement, repair, metal and tile roofing. Free inspections, honest quotes, workmanship warranty.">
+<?php $root = $root ?? ''; ?>
+<title><?= isset($fullTitle) ? e($fullTitle) : (isset($title) ? e($title) . ' | ' : '') . e(SITE['name']) . (isset($title) ? '' : ' | Roof Repair, Replacement &amp; Installation') ?></title>
+<meta name="description" content="<?= e($metaDesc ?? (SITE['name'] . ': expert roof replacement, repair, metal and tile roofing. Free inspections, honest quotes, workmanship warranty.')) ?>">
 <meta name="robots" content="noindex, nofollow">
+<?= $headExtra ?? '' ?>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=17">
+<link rel="stylesheet" href="<?= $root ?>assets/css/style.css?v=17">
+<?php foreach (($extraCss ?? []) as $c): ?><link rel="stylesheet" href="<?= $root . e($c) ?>">
+<?php endforeach; ?>
 </head>
 <body>
 <div class="loader" id="loader" aria-hidden="true">
@@ -47,17 +51,17 @@ let fonts=!document.fonts,shown=0;if(document.fonts)document.fonts.ready.then(()
 
 <header class="header" id="header">
   <div class="wrap header__in">
-    <a class="brand" href="index.php" aria-label="<?= e(SITE['name']) ?> home">
+    <a class="brand" href="<?= $root ?>index.php" aria-label="<?= e(SITE['name']) ?> home">
       <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 21 20 5l18 16h-6v14H8V21z" fill="currentColor"/><path d="M14 35V24h12v11" fill="#0e1620"/></svg>
       <span class="brand__txt"><b><?= e(SITE['short']) ?></b><small>ROOFING</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Main">
       <?php foreach (NAV as [$l, $h, $k]): ?>
-      <a href="<?= e(nav_href($h, $page)) ?>"<?= $k !== '' && $k === $page ? ' class="active" aria-current="page"' : '' ?>><?= e($l) ?></a>
+      <a href="<?= e(root_href(nav_href($h, $page), $root)) ?>"<?= $k !== '' && $k === $page ? ' class="active" aria-current="page"' : '' ?>><?= e($l) ?></a>
       <?php endforeach; ?>
     </nav>
     <div class="header__cta">
-      <a class="btn btn--sm" href="<?= $page === 'contact' ? '#quote' : 'contact.php' ?>"><span>Free Quote</span></a>
+      <a class="btn btn--sm" href="<?= $page === 'contact' ? '#quote' : $root . 'contact.php' ?>"><span>Free Quote</span></a>
       <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i><i></i></button>
     </div>
   </div>
@@ -65,7 +69,7 @@ let fonts=!document.fonts,shown=0;if(document.fonts)document.fonts.ready.then(()
 
 <div class="mmenu" id="mmenu">
   <nav>
-    <?php foreach (NAV as [$l, $h, $k]): ?><a href="<?= e(nav_href($h, $page)) ?>"><?= e($l) ?></a><?php endforeach; ?>
+    <?php foreach (NAV as [$l, $h, $k]): ?><a href="<?= e(root_href(nav_href($h, $page), $root)) ?>"><?= e($l) ?></a><?php endforeach; ?>
   </nav>
   <a class="btn" href="tel:<?= e(SITE['tel']) ?>"><span>Call <?= e(SITE['phone']) ?></span></a>
 </div>

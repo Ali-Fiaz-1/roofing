@@ -10,6 +10,10 @@ $phone   = trim($_POST['phone'] ?? '');
 $email   = trim($_POST['email'] ?? '');
 $service = trim($_POST['service'] ?? '');
 $message = trim($_POST['message'] ?? '');
+// extra fields sent by the service-page quote forms
+$zip  = trim($_POST['zip'] ?? '');
+$time = trim($_POST['time'] ?? '');
+$est  = trim($_POST['estimate'] ?? '');
 
 if ($name === '' || strlen(preg_replace('/\D/', '', $phone)) < 7) {
     http_response_code(422);
@@ -21,6 +25,14 @@ if ($email !== '' && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
     echo json_encode(['ok' => false, 'error' => 'That email address does not look right.']);
     exit;
 }
+
+if ($zip !== '' && !preg_match('/^\d{5}$/', $zip)) {
+    http_response_code(422);
+    echo json_encode(['ok' => false, 'error' => 'Please enter a 5-digit ZIP code.']);
+    exit;
+}
+$extra = array_filter([$zip !== '' ? 'ZIP: ' . $zip : '', $time !== '' ? 'Preferred time: ' . $time : '', $est !== '' ? 'Ballpark shown: ' . $est : ''], 'strlen');
+if ($extra) $message = trim($message . "\n" . implode(' | ', $extra));
 
 $row = [
     mb_substr($name, 0, 120), mb_substr($phone, 0, 40), mb_substr($email, 0, 160),

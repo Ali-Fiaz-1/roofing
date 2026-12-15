@@ -1,0 +1,76 @@
+# Photo credits: one line per image: file | photographer | source URL | license
+# STATUS: no photos have been added yet. Every slot below shows a "Photo coming soon" placeholder until its .webp exists.
+# Needed per service: hero.webp, before.webp, after.webp, g1..gN.webp (see data/services.php for the gallery captions and alt text).
+
+[roof-replacement]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Old shingles stripped back to the roof deck
+  g2.webp | NEEDED | Underlayment going down before the new roof
+  g3.webp | NEEDED | New shingles installed course by course
+  g4.webp | NEEDED | A finished replacement on a family home
+
+[roof-repair]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Flashing resealed around a roof vent
+  g2.webp | NEEDED | Cracked shingles replaced on a slope
+  g3.webp | NEEDED | Chimney flashing repaired and sealed
+  g4.webp | NEEDED | Storm-damaged section rebuilt
+
+[metal-roofing]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Standing-seam panels being fastened in place
+  g2.webp | NEEDED | Clean ridge and trim detail
+  g3.webp | NEEDED | A finished metal roof from above
+  g4.webp | NEEDED | Panels and flashing at a chimney
+
+[tile-roofing]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Clay tile being laid on fresh underlayment
+  g2.webp | NEEDED | Ridge and hip tile bedded and secured
+  g3.webp | NEEDED | A finished concrete tile roof
+  g4.webp | NEEDED | Tile sorted and stacked for a re-lay
+
+[shingle-roofing]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Shingles carried up for the day's install
+  g2.webp | NEEDED | Course after course going on straight
+  g3.webp | NEEDED | Ridge cap finishing a new roof
+  g4.webp | NEEDED | A finished shingle roof, street view
+
+[inspections]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Drone view of a full roof surface
+  g2.webp | NEEDED | Close-up check of shingle condition
+  g3.webp | NEEDED | Flashing and vent details inspected
+  g4.webp | NEEDED | Attic inspection for moisture and ventilation
+
+[emergency-tarping]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Tarp secured over a storm-damaged slope
+  g2.webp | NEEDED | Fallen tree limb on a roof
+  g3.webp | NEEDED | Crew securing a tarp in poor weather
+  g4.webp | NEEDED | Exposed decking covered and protected
+
+[insurance-claim-help]
+  hero.webp | NEEDED
+  before.webp | NEEDED
+  after.webp | NEEDED
+  g1.webp | NEEDED | Hail damage marked and photographed
+  g2.webp | NEEDED | Drone survey of storm damage
+  g3.webp | NEEDED | Adjuster meeting on the roof
+  g4.webp | NEEDED | Storm-damaged roof repaired after approval
+

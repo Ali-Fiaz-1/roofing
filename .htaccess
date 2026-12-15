@@ -3,3 +3,18 @@ Options -Indexes
 <FilesMatch "\.(log|sql)$">
   Require all denied
 </FilesMatch>
+<Files "router.php">
+  Require all denied
+</Files>
+
+RewriteEngine On
+
+# 301: /service.php?slug=roof-repair  ->  /services/roof-repair
+RewriteCond %{THE_REQUEST} \s/+(?:[^?\s]*/)?service\.php\?(?:[^\s]*&)?slug=([a-z0-9-]+)(?:&[^\s]*)?\s [NC]
+RewriteRule ^(?:.*/)?service\.php$ services/%1? [R=301,L]
+
+# Clean URL: /services/roof-repair  ->  service.php?slug=roof-repair  (unknown slugs get the template's real 404)
+RewriteRule ^services/([a-zA-Z0-9-]+)/?$ service.php?slug=$1 [L,QSA]
+
+# /sitemap.xml is generated from the services data file
+RewriteRule ^sitemap\.xml$ sitemap.php [L]

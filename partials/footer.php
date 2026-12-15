@@ -3,7 +3,7 @@
 <footer class="footer">
   <div class="footer__top wrap">
     <div class="footer__brand">
-      <a class="brand" href="index.php">
+      <a class="brand" href="<?= $root ?>index.php">
         <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 21 20 5l18 16h-6v14H8V21z" fill="currentColor"/><path d="M14 35V24h12v11" fill="#0e1620"/></svg>
         <span class="brand__txt"><b><?= e(SITE['short']) ?></b><small>ROOFING</small></span>
       </a>
@@ -16,13 +16,13 @@
     </div>
     <div class="footer__col">
       <h4>Services</h4>
-      <a href="services.php">Roof Replacement</a><a href="services.php">Roof Repair</a><a href="services.php">Metal Roofing</a>
-      <a href="services.php">Tile Roofing</a><a href="services.php">Shingle Roofing</a><a href="services.php">Inspections</a>
+      <?php foreach (services() as $sv): ?><a href="<?= $root . e(service_url($sv['slug'])) ?>"><?= e($sv['name']) ?></a>
+      <?php endforeach; ?><a href="<?= $root ?>services.php">All services</a>
     </div>
     <div class="footer__col">
       <h4>Company</h4>
-      <a href="about.php">About Us</a><a href="index.php#process">Our Process</a><a href="index.php#projects">Projects</a>
-      <a href="index.php#reviews">Reviews</a><a href="index.php#areas">Service Areas</a><a href="index.php#faq">FAQ</a>
+      <a href="<?= $root ?>about.php">About Us</a><a href="<?= $root ?>index.php#process">Our Process</a><a href="<?= $root ?>index.php#projects">Projects</a>
+      <a href="<?= $root ?>index.php#reviews">Reviews</a><a href="<?= $root ?>index.php#areas">Service Areas</a><a href="<?= $root ?>index.php#faq">FAQ</a>
     </div>
     <div class="footer__col">
       <h4>Contact</h4>
@@ -39,7 +39,7 @@
   </div>
 </footer>
 
-<a class="fquote" href="contact.php" aria-label="Free quote"><span>Free Quote</span></a>
+<a class="fquote" href="<?= $root ?>contact.php" aria-label="Free quote"><span>Free Quote</span></a>
 <div class="lb" id="lb" role="dialog" aria-hidden="true"><button class="lb__x" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></div>
 
 <a class="callbar" href="tel:<?= e(SITE['tel']) ?>"><i class="ic ic-phone"></i> Call Now · Free Estimate</a>
@@ -47,7 +47,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="assets/js/main.js?v=7"></script>
-<script src="assets/js/fx.js?v=3"></script>
+<script src="<?= $root ?>assets/js/main.js?v=8"></script>
+<script src="<?= $root ?>assets/js/fx.js?v=3"></script>
+<?php foreach (($extraJs ?? []) as $j): ?><script src="<?= $root . e($j) ?>"></script>
+<?php endforeach; ?>
 </body>
 </html>

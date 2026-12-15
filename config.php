@@ -31,3 +31,32 @@ const NAV = [
 function nav_href(string $h, string $page): string {
     return ($page === 'home' && str_starts_with($h, 'index.php#')) ? substr($h, 9) : $h;
 }
+
+// Prefix a nav/link target with $root ('' on top-level pages, '../' on /services/<slug>). In-page anchors are left alone.
+function root_href(string $h, string $root): string {
+    return ($h === '' || $h[0] === '#' || preg_match('#^(https?:|tel:|mailto:)#', $h)) ? $h : $root . $h;
+}
+
+// All services, keyed by slug. Content lives in data/services.php; add an entry there to add a page.
+function services(): array {
+    static $all = null;
+    return $all ??= require __DIR__ . '/data/services.php';
+}
+// Clean URL (relative to the site root) for a service page.
+function service_url(string $slug): string { return 'services/' . $slug; }
+
+// Absolute site base URL (no trailing slash), derived from the request so it works on any host or subfolder.
+function site_base(): string {
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+    $dir = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
+    return ($https ? 'https' : 'http') . '://' . ($_SERVER['HTTP_HOST'] ?? 'localhost') . $dir;
+}
+
+// Service photo lookup: assets/img/services/<slug>/<name>.webp. Falls back to a clean placeholder if the file is missing.
+// Returns [src (relative to site root), width, height, exists].
+function svc_img(string $slug, string $name, int $w = 1200, int $h = 800): array {
+    $rel = "assets/img/services/$slug/$name.webp";
+    $abs = __DIR__ . '/' . $rel;
+    if (is_file($abs) && ($d = @getimagesize($abs))) return [$rel, $d[0], $d[1], true];
+    return ['assets/img/services/placeholder.svg', $w, $h, false];
+}
