@@ -3,7 +3,7 @@
 <footer class="footer">
   <div class="footer__top wrap">
     <div class="footer__brand">
-      <a class="brand" href="<?= $root ?>index.php">
+      <a class="brand" href="<?= home_url($root) ?>">
         <svg class="brand__mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 21 20 5l18 16h-6v14H8V21z" fill="currentColor"/><path d="M14 35V24h12v11" fill="#0e1620"/></svg>
         <span class="brand__txt"><b><?= e(SITE['short']) ?></b><small>ROOFING</small></span>
       </a>
@@ -21,8 +21,8 @@
     </div>
     <div class="footer__col">
       <h4>Company</h4>
-      <a href="<?= $root ?>about.php">About Us</a><a href="<?= $root ?>index.php#process">Our Process</a><a href="<?= $root ?>index.php#projects">Projects</a>
-      <a href="<?= $root ?>index.php#reviews">Reviews</a><a href="<?= $root ?>index.php#areas">Service Areas</a><a href="<?= $root ?>index.php#faq">FAQ</a>
+      <a href="<?= $root ?>about.php">About Us</a><a href="<?= home_url($root) ?>#process">Our Process</a><a href="<?= home_url($root) ?>#projects">Projects</a>
+      <a href="<?= home_url($root) ?>#reviews">Reviews</a><a href="<?= home_url($root) ?>#areas">Service Areas</a><a href="<?= home_url($root) ?>#faq">FAQ</a>
     </div>
     <div class="footer__col">
       <h4>Contact</h4>

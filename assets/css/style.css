@@ -933,3 +933,20 @@ input:focus,select:focus,textarea:focus{background:#fff}
 .est__card input[type=range]:focus-visible{outline:0}
 /* gallery caption: clear the cut corner, keep a clean full-width bar */
 .gallery figcaption{left:0;right:0;width:auto;padding:12px 22px 12px calc(var(--c,34px) + 14px);border-radius:0}
+
+/* ===== v9: Services dropdown (desktop) + sub-links (mobile menu) ===== */
+.nav{align-items:center}
+.nav__dd{position:relative}
+.nav__caret{display:inline-block;width:.45em;height:.45em;margin-left:.5em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.12em) rotate(45deg);transition:transform .3s var(--ease)}
+.nav__dd:hover .nav__caret,.nav__dd:focus-within .nav__caret{transform:translateY(.05em) rotate(-135deg)}
+.nav__sub{position:absolute;left:0;top:100%;min-width:260px;padding:10px 0;background:rgba(15,31,51,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid rgba(255,255,255,.12);box-shadow:0 22px 50px -10px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .25s,transform .3s var(--ease),visibility .25s;z-index:80}
+.nav__dd:hover .nav__sub,.nav__dd:focus-within .nav__sub{opacity:1;visibility:visible;transform:none}
+.nav__sub a{display:block;padding:.75em 1.3em;font:600 .82rem var(--body);letter-spacing:.04em;text-transform:none;color:#d7dee6;white-space:nowrap}
+.nav__sub a::after{display:none}
+.nav__sub a:hover,.nav__sub a:focus-visible{background:rgba(238,106,31,.16);color:#fff;box-shadow:inset 3px 0 0 var(--ember)}
+.nav__sub .nav__all{margin-top:6px;border-top:1px solid rgba(255,255,255,.1);color:var(--gold)}
+.mmenu{overflow-y:auto}
+.mmenu__sub{display:grid;gap:0;padding:4px 0 10px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
+.mmenu nav .mmenu__sub a{font:600 1.05rem var(--body);text-transform:none;color:#c3cdd8;padding:.5em 0;border:0}
+.mmenu nav .mmenu__sub a:hover{color:var(--ember)}

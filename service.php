@@ -127,7 +127,7 @@ function quote_form(string $fid, array $s, array $times, string $root, string $s
     <div class="phero__in shero__copy">
       <nav class="crumbs" aria-label="Breadcrumb" data-hero="up">
         <ol class="crumbs__list">
-          <li><a href="<?= $root ?>index.php">Home</a></li><li aria-hidden="true"><i>›</i></li>
+          <li><a href="<?= home_url($root) ?>">Home</a></li><li aria-hidden="true"><i>›</i></li>
           <li><a href="<?= $root ?>services.php">Services</a></li><li aria-hidden="true"><i>›</i></li>
           <li><span aria-current="page"><?= e($s['name']) ?></span></li>
         </ol>

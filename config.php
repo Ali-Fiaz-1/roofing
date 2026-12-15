@@ -21,19 +21,21 @@ function e(string $s): string { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8')
 
 // Main navigation: [label, href, page-key]. Anchors on the homepage stay in-page, elsewhere they point back to index.php.
 const NAV = [
-    ['Home', 'index.php', 'home'],
+    ['Home', './', 'home'],
     ['About', 'about.php', 'about'],
     ['Services', 'services.php', 'services'],
-    ['Projects', 'index.php#projects', ''],
-    ['Reviews', 'index.php#reviews', ''],
+    ['Projects', './#projects', ''],
+    ['Reviews', './#reviews', ''],
     ['Contact', 'contact.php', 'contact'],
 ];
 function nav_href(string $h, string $page): string {
-    return ($page === 'home' && str_starts_with($h, 'index.php#')) ? substr($h, 9) : $h;
+    return ($page === 'home' && str_starts_with($h, './#')) ? substr($h, 2) : $h;
 }
 
 // Prefix a nav/link target with $root ('' on top-level pages, '../' on /services/<slug>). In-page anchors are left alone.
 function root_href(string $h, string $root): string {
+    if ($h === './') return home_url($root);
+    if (str_starts_with($h, './#')) return home_url($root) . substr($h, 2);
     return ($h === '' || $h[0] === '#' || preg_match('#^(https?:|tel:|mailto:)#', $h)) ? $h : $root . $h;
 }
 
@@ -60,3 +62,6 @@ function svc_img(string $slug, string $name, int $w = 1200, int $h = 800): array
     if (is_file($abs) && ($d = @getimagesize($abs))) return [$rel, $d[0], $d[1], true];
     return ['assets/img/services/placeholder.svg', $w, $h, false];
 }
+
+// The site front link: a clean root URL instead of index.php ('./' from top-level pages, '../' from /services/<slug>).
+function home_url(string $root = ''): string { return $root === '' ? './' : $root; }
